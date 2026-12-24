@@ -31,9 +31,11 @@ Descriptores morfométricos (7): `AREA`, `PERIMETER`, `MAJOR_AXIS`, `MINOR_AXIS`
 
 El conjunto completo **no se distribuye en este repositorio** porque forma parte de una **tesis doctoral en curso**. Según la declaración de disponibilidad de datos del artículo, puede solicitarse al autor de correspondencia.
 
-### Muestra sintética de demostración incluida
+### Muestra de demostración incluida
 
-> **Importante:** `Granos de Arroz.xlsx` **no es el conjunto del artículo**. Es una muestra de **500 registros simulados (datos sintéticos)** que reproduce las características estadísticas del conjunto original. Se incluyó a pedido de la revisión por pares para que el código pueda ejecutarse de principio a fin. Tiene las mismas 7 variables y la columna `CLASS` con la variedad.
+> **Importante:** `Granos de Arroz.xlsx` **no es el conjunto completo del artículo**. Es una muestra de **500 registros tomados de los 2.400 granos** analizados. Se incluyó a pedido de la revisión por pares para que el código pueda ejecutarse de principio a fin. Tiene las mismas 7 variables y la columna `CLASS` con la variedad.
+>
+> **Rectificación (23 de diciembre de 2026):** una versión anterior de este README describía esta muestra como datos sintéticos. No lo son: los 500 registros coinciden exactamente con registros del conjunto original.
 
 | Variedad | Registros en la muestra |
 |---|---:|
