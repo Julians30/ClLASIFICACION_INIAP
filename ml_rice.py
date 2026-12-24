@@ -9,8 +9,12 @@ Original file is located at
 # Importación de librerias
 """
 
-from google.colab import files
-files.upload();
+# En Google Colab pide subir el archivo; en local lo lee de la carpeta actual.
+try:
+    from google.colab import files
+    files.upload()
+except ImportError:
+    pass
 
 # Analisis y visualizacion
 import pandas as pd
@@ -37,6 +41,8 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 """# Importación de datos"""
 
 df = pd.read_excel('Granos de Arroz.xlsx')
+# El archivo nombra la variedad 'CLASS'; el resto del script usa 'Class'.
+df = df.rename(columns={'CLASS': 'Class'})
 df.info()
 
 """# Estadísticos de resumen
@@ -138,7 +144,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 modelos = {
-    'Logistic Regression': LogisticRegression(multi_class='multinomial', solver='lbfgs', max_iter=1000),
+    'Logistic Regression': LogisticRegression(solver='lbfgs', max_iter=1000),
     'Random Forest': RandomForestClassifier(random_state=42),
     'KNN': KNeighborsClassifier(),
     'Decision Tree': DecisionTreeClassifier(random_state=42),
@@ -187,10 +193,7 @@ param_grids = {
     # Logistic Regression
     'Logistic Regression': {
         'C': [1.0, 0.1, 10],
-        'fit_intercept': [True, False],
-        'copy_X': [True, False],
-        'n_jobs': [None],
-        'positive': [False]
+        'fit_intercept': [True, False]
     },
 
     # Support Vector Classifier
@@ -243,11 +246,12 @@ param_grids = {
 
 grid_search_results = {}
 
-for nombre, modelo in modelos.items():
+# Solo se optimizan los modelos con rejilla definida; la ANN se agrega aquí
+# porque no forma parte del diccionario 'modelos'.
+modelos_grid = {**modelos, 'ANN': MLPClassifier(random_state=42)}
 
-    # ANN debe mapearse a MLPClassifier
-    if nombre == 'ANN':
-        modelo = MLPClassifier(random_state=42)
+for nombre in param_grids:
+    modelo = modelos_grid[nombre]
 
     grid = GridSearchCV(
         estimator=modelo,
@@ -385,7 +389,7 @@ n_classes = y_test_bin.shape[1]
 
 
 modelos = {
-    'Logistic Regression': LogisticRegression(multi_class='multinomial', solver='lbfgs', max_iter=1000),
+    'Logistic Regression': LogisticRegression(solver='lbfgs', max_iter=1000),
     'Random Forest': RandomForestClassifier(random_state=42),
     'KNN': KNeighborsClassifier(),
     'SVM': SVC(probability=True),
@@ -451,7 +455,8 @@ plt.show()
 
 """# Reducción de dimensionalidad a traves de Análisis de Componentes Principales (ACP)"""
 
-features = df.drop("Class").columns
+# Solo descriptores morfométricos: se excluyen la variedad y su codificación.
+features = df.drop(columns=["Class", "Class_codificada"]).columns
 
 X = df[features].values
 scaler = StandardScaler()
@@ -490,7 +495,7 @@ plt.show()
 
 # DataFrame con PCs y número de componentes para ≥90% de varianza
 df_pca = pd.DataFrame(X_pca, columns=[f"PC{i}" for i in range(1, len(features)+1)])
-df_pca["target"] = df["variedad"]
+df_pca["target"] = df["Class"]
 
 umbral = 0.90
 n_opt = int(np.searchsorted(cumexp, umbral) + 1)
@@ -499,7 +504,7 @@ X_pca_reducido = X_pca[:, :n_opt]
 
 # DataFrame con PCs y número de componentes para ≥90% de varianza
 df_pca = pd.DataFrame(X_pca, columns=[f"PC{i}" for i in range(1, len(features)+1)])
-df_pca["target"] = df["variedad"]
+df_pca["target"] = df["Class"]
 
 umbral = 0.90
 n_opt = int(np.searchsorted(cumexp, umbral) + 1)

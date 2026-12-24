@@ -57,7 +57,7 @@ Las métricas que se obtienen al ejecutar `ml_rice.py` con esta muestra **no rep
 
 ## Cómo ejecutarlo
 
-El script está pensado para Google Colab: al inicio pide subir `Granos de Arroz.xlsx` con `files.upload()`. Para ejecutarlo localmente, elimina esa línea y deja el archivo Excel en la misma carpeta.
+En Google Colab, el script pide al inicio subir `Granos de Arroz.xlsx`. Para ejecutarlo localmente, deja el archivo Excel en la misma carpeta y ejecuta `python ml_rice.py`.
 
 Dependencias principales: `pandas`, `numpy`, `scikit-learn`, `statsmodels`, `matplotlib`, `seaborn` y `openpyxl`.
 
