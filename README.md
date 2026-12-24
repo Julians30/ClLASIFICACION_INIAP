@@ -31,20 +31,15 @@ Descriptores morfométricos (7): `AREA`, `PERIMETER`, `MAJOR_AXIS`, `MINOR_AXIS`
 
 El conjunto completo **no se distribuye en este repositorio** porque forma parte de una **tesis doctoral en curso**. Según la declaración de disponibilidad de datos del artículo, puede solicitarse al autor de correspondencia.
 
-### Muestra de demostración incluida
+### Muestra de demostración retirada
 
-> **Importante:** `Granos de Arroz.xlsx` **no es el conjunto completo del artículo**. Es una muestra de **500 registros tomados de los 2.400 granos** analizados. Se incluyó a pedido de la revisión por pares para que el código pueda ejecutarse de principio a fin. Tiene las mismas 7 variables y la columna `CLASS` con la variedad.
->
-> **Rectificación (23 de diciembre de 2026):** una versión anterior de este README describía esta muestra como datos sintéticos. No lo son: los 500 registros coinciden exactamente con registros del conjunto original.
+Este repositorio incluía `Granos de Arroz.xlsx`, una muestra de 500 registros agregada a pedido de la revisión por pares. Se retiró el 23 de diciembre de 2026 y desde entonces los datos se entregan solo por solicitud.
 
-| Variedad | Registros en la muestra |
-|---|---:|
-| INIAP-11 | 171 |
-| INIAP-12 | 172 |
-| INIAP-20 | 157 |
-| **Total** | **500** |
+> **Rectificación:** una versión anterior de este README describía esa muestra como datos sintéticos. No lo eran: los 500 registros coinciden exactamente con registros del conjunto original de 2.400 granos.
 
-Las métricas que se obtienen al ejecutar `ml_rice.py` con esta muestra **no reproducen las cifras publicadas**, que provienen de los 2.400 granos. La muestra sirve para verificar el flujo de análisis, no los resultados.
+### Cómo solicitar los datos
+
+Escribe a Julián Coronel-Reyes, [jcoronel1@utmachala.edu.ec](mailto:jcoronel1@utmachala.edu.ec).
 
 ## Qué hace el script
 
@@ -59,7 +54,7 @@ Las métricas que se obtienen al ejecutar `ml_rice.py` con esta muestra **no rep
 
 ## Cómo ejecutarlo
 
-En Google Colab, el script pide al inicio subir `Granos de Arroz.xlsx`. Para ejecutarlo localmente, deja el archivo Excel en la misma carpeta y ejecuta `python ml_rice.py`.
+El script necesita un archivo `Granos de Arroz.xlsx` con los 7 descriptores y la columna `CLASS`, que no se incluye en el repositorio (ver [Cómo solicitar los datos](#cómo-solicitar-los-datos)). En Google Colab pide subirlo al inicio. Para ejecutarlo localmente, deja el archivo en la misma carpeta y ejecuta `python ml_rice.py`.
 
 Dependencias principales: `pandas`, `numpy`, `scikit-learn`, `statsmodels`, `matplotlib`, `seaborn` y `openpyxl`.
 
